@@ -7,6 +7,7 @@
  *   v1.0.1 - added Open Partial (requires newer fw in ratgdo)
      v1.0.2 - added workaround for "stopped" to "open" for HE dashboards
      v1.0.3 - added child device(button controller) for partial open
+	v1.0.4 - added ContactSensor and Actuator capabilities
  */
 
 
@@ -19,6 +20,8 @@ import groovy.transform.Field
 metadata {
     definition(name: "Homekit-RATGDO (http)", namespace: "MJS Gadgets", author: "MitchJS", importUrl: "https://raw.githubusercontent.com/mitchjs/Hubitat/refs/heads/main/Drivers/MJS-Gadgets-Http-RatGDO.groovy") {
         capability "Garage Door Control"
+        capability "ContactSensor"
+        capability "Actuator"
         capability "Refresh"
         capability "Initialize"
         
@@ -306,6 +309,7 @@ def parsejsonResponse(Map jsonResponse) {
             
                 // must be lower case
                 sendEvent(name: "door", value: gdoState, isStateChange: true, descriptionText:"${device.displayName} Door Status is $value")
+            	sendEvent(name: "contact", value: gdoState, isStateChange: true)
                 break;
             
             case "garageLightOn":
